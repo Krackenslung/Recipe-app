@@ -1,0 +1,134 @@
+#root:has(.app-layout) {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    border-inline: none;
+    text-align: left;
+}
+
+.app-layout {
+    display: grid;
+    grid-template-rows: 60px 1fr;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+}
+
+.app-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+}
+
+.header-logo img {
+    height: 36px;
+    width: auto;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #444;
+}
+
+.app-sidebar {
+    grid-column: 1;
+    grid-row: 2;
+    background: #fff;
+    border-right: 1px solid #e9ecef;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+.sidebar {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-nav .nav-link {
+    color: #555;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.sidebar-nav .nav-link:hover {
+    text-decoration: none;
+}
+
+.sidebar-nav .nav-link.active {
+    background: #fdecea;
+    color: #e74c3c;
+}
+
+.app-content {
+    grid-column: 2;
+    grid-row: 2;
+    background: #f8f9fa;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.app-content:has(.generate-layout) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.generate-layout {
+    display: grid;
+    grid-template-columns: 1fr 500px;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "results  filter"
+        "footer   filter";
+    height: 100%;
+}
+
+.generate-results {
+    grid-area: results;
+    padding: 3rem;
+    overflow-y: auto;
+}
+
+
+
+.generate-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.generate-footer-area {
+    grid-area: footer;
+    border-top: 1px solid #e9ecef;
+    background: #fff;
+}
+
+.filters-sidebar {
+    grid-area: filter;
+    background: #fff;
+    border-left: 1px solid #e9ecef;
+    overflow-y: auto;
+    height: 100%;
+}

@@ -1,0 +1,72 @@
+#root:has(.auth-wrapper) {
+    width: 100%;
+    border-inline: none;
+    margin: 0;
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-title {
+    color: #2c3e50;
+    margin-bottom: 0;
+}
+
+.form-label {
+    color: #555;
+}
+
+.input-group-text {
+    background: #f8f9fa;
+    border-right: none;
+    color: #888;
+}
+
+.form-control {
+    border-left: none;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #ced4da;
+}
+
+.btn-auth {
+    background-color: #e74c3c;
+    color: #fff;
+    padding: 0.6rem 2rem;
+    border-radius: 8px;
+    border: none;
+}
+
+.btn-auth:hover:not(:disabled) {
+    background-color: #c0392b;
+    color: #fff;
+}
+
+.btn-auth:disabled {
+    opacity: 0.7;
+}
+
+a {
+    color: #e74c3c;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

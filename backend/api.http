@@ -1,0 +1,111 @@
+# Auth
+
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Manuel",
+    "email": "manuel@mail.com",
+    "password": "Hola123!",
+    "role": "moderator"
+}
+
+###
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "manuel@mail.com",
+    "password": "Hola123!"
+}
+
+###
+POST http://localhost:5000/api/auth/logout
+
+###
+GET http://localhost:5000/api/auth/profile
+
+###
+GET http://localhost:5000/api/auth/user
+
+###
+GET http://localhost:5000/api/auth/moderator
+
+###
+GET http://localhost:5000/api/auth/admin
+
+# Users 
+
+###
+GET http://localhost:5000/api/users
+
+###
+GET http://localhost:5000/api/users/1
+
+###
+PUT http://localhost:5000/api/users/1
+Content-Type: application/json
+
+{
+    "name": "Manuel",
+    "email": "manuel@mail.com",
+    "role": "moderator",
+}
+
+###
+PUT http://localhost:5000/api/users/1/password
+Content-Type: application/json
+
+{
+    "currentPassword": "Hola123!",
+    "newPassword": "NewPass456!"
+}
+
+###
+DELETE http://localhost:5000/api/users/1
+
+# Recipes
+
+###
+GET http://localhost:5000/api/recipes
+
+###
+POST http://localhost:5000/api/recipes/generate
+Content-Type: application/json
+
+{
+  "filter": {
+    "costLevel": 2,
+    "difficultyLevel": 1,
+    "calories": 450,
+    "servings": 4,
+    "prepTime": 20,
+    "cookTime": 35,
+    "comments": "Looking for something gluten-free, please avoid adding any wheat products.",
+    "cuisines": [
+      { "name": "Mexican" },
+      { "name": "Spanish" }
+    ],
+    "diets": [
+      { "name": "Gluten-Free" },
+      { "name": "Keto" }
+    ],
+    "ingredients": [
+      { "name": "Shrimp", "include": true },
+      { "name": "Garlic", "include": true },
+      { "name": "Olive Oil", "include": true },
+      { "name": "Butter", "include": false }
+    ]
+  }
+}
+
+# Catalog
+
+###
+GET http://localhost:5000/api/cuisines
+
+###
+GET http://localhost:5000/api/diets
+
+###
+GET http://localhost:5000/api/ingredients
