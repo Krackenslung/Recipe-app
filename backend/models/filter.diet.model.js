@@ -1,8 +1,8 @@
-const { sql, getPool } = require('../config/database.js');
+const { sql } = require('../config/database.js');
 
 // ADD
 const add = async (filterId, dietId) => {
-    const result = await getPool().request()
+    const result = await new sql.Request()
         .input('FilterId', sql.Int, filterId)
         .input('DietId', sql.Int, dietId)
         .query(`

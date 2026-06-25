@@ -1,8 +1,8 @@
-const { sql, getPool } = require('../config/database.js');
+const { sql } = require('../config/database.js');
 
 // ADD
 const add = async (recipeId, cuisineId) => {
-    const result = await getPool().request()
+    const result = await new sql.Request()
         .input('RecipeId', sql.Int, recipeId)
         .input('CuisineId', sql.Int, cuisineId)
         .query(`
@@ -15,7 +15,7 @@ const add = async (recipeId, cuisineId) => {
 
 // GET ALL
 const getAll = async () => {
-    const result = await getPool().request()
+    const result = await new sql.Request()
         .query('SELECT RecipeId, CuisineId FROM RecipeCuisines');
     return result.recordset;
 };

@@ -1,8 +1,8 @@
-const { sql, getPool } = require('../config/database.js');
+const { sql } = require('../config/database.js');
 
 // ADD
 const addRecipe = async (userId, chatid, r) => {
-    const result = await getPool().request()
+    const result = await new sql.Request()
         .input('UserId', sql.Int, userId)
         .input('ChatId', sql.Int, chatid)
         .input('Image', sql.NVarChar, r.image || null)
@@ -25,7 +25,7 @@ const addRecipe = async (userId, chatid, r) => {
 
 // GET ALL RECIPES
 const getAll = async () => {
-    const result = await getPool().request()
+    const result = await new sql.Request()
         .query(`
             SELECT Id, UserId, ChatId, Image, Name, Description, Instructions, CostLevel, DifficultyLevel, Calories, Servings, PrepTime, CookTime, Status, CreatedAt
             FROM Recipes
@@ -36,7 +36,7 @@ const getAll = async () => {
 
 // GET RECIPES BY USER ID
 const getByUserId = async (userId) => {
-    const result = await getPool().request()
+    const result = await new sql.Request()
         .input('UserId', sql.Int, userId)
         .query(`
             SELECT Id, UserId, ChatId, Image, Name, Description, Instructions, CostLevel, DifficultyLevel, Calories, Servings, PrepTime, CookTime, Status, CreatedAt

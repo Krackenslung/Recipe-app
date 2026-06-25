@@ -1,8 +1,8 @@
-const { sql, getPool } = require('../config/database.js');
+const { sql } = require('../config/database.js');
 
 // ADD
 const add = async (userId, f) => {
-    const result = await getPool().request()
+    const result = await new sql.Request()
         .input('UserId', sql.Int, userId)
         .input('CostLevel', sql.Int, f.costLevel)
         .input('DifficultyLevel', sql.Int, f.difficultyLevel)
@@ -21,7 +21,7 @@ const add = async (userId, f) => {
 
 // GET FILTERS BY USER ID
 const getByUserId = async (userId) => {
-    const result = await getPool().request()
+    const result = await new sql.Request()
         .input('UserId', sql.Int, userId)
         .query(`SELECT Id, UserId, CostLevel, DifficultyLevel, Calories, Servings, PrepTime, CookTime, Comments, Status, CreatedAt FROM Filters WHERE UserId = @UserId ORDER BY CreatedAt DESC`);
     return result.recordset;

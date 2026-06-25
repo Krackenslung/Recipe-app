@@ -46,7 +46,7 @@ const useUser = () => {
         }
     }, []);
 
-    return { fetchById, update, remove };
+    return { user, loading, error, fetchById, update, remove };
 };
 
 export { useUser };

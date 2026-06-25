@@ -1,12 +1,11 @@
 const bcrypt = require('bcrypt');
-const { sql, getPool } = require('../config/database');
+const { sql } = require('../config/database');
 const Recipe = require('../models/recipe.model.js');
 const Filter = require('../models/filter.model.js');
 
 // find user by id
 async function findUser(id) {
-    const pool = getPool();
-    const r = await pool.request()
+    const r = await new sql.Request()
         .input('Id', sql.Int, id)
         .query('SELECT Id FROM Users WHERE Id = @Id');
     return r.recordset[0] || null;
@@ -15,8 +14,7 @@ async function findUser(id) {
 // GET - Get all users
 async function getAllUsers(req, res) {
     try {
-        const pool = getPool();
-        const result = await pool.request().query(
+        const result = await new sql.Request().query(
             'SELECT Id, Name, Email, Role, Status, IsActive, CreatedAt FROM Users ORDER BY CreatedAt DESC'
         );
         return res.status(200).json({ status: 200, data: result.recordset });
@@ -30,8 +28,7 @@ async function getAllUsers(req, res) {
 async function getUserById(req, res) {
     try {
         const { id } = req.params;
-        const pool = getPool();
-        const result = await pool.request()
+        const result = await new sql.Request()
             .input('Id', sql.Int, id)
             .query('SELECT Id, Name, Email, Role, Status, IsActive, CreatedAt FROM Users WHERE Id = @Id');
 
@@ -65,9 +62,7 @@ async function updateUser(req, res) {
             return res.status(404).json({ status: 404, errorMessage: 'User not found.' });
         }
 
-        const pool = getPool();
-
-        const duplicate = await pool.request()
+        const duplicate = await new sql.Request()
             .input('Email', sql.NVarChar(50), email.trim())
             .input('Id', sql.Int, id)
             .query('SELECT Id FROM Users WHERE Email = @Email AND Id <> @Id');
@@ -75,7 +70,7 @@ async function updateUser(req, res) {
             return res.status(409).json({ status: 409, errorMessage: 'Email already in use.' });
         }
 
-        const result = await pool.request()
+        const result = await new sql.Request()
             .input('Id', sql.Int, id)
             .input('Name', sql.NVarChar(50), name.trim())
             .input('Email', sql.NVarChar(50), email.trim())
@@ -108,8 +103,7 @@ async function updatePassword(req, res) {
             return res.status(400).json({ status: 400, errorMessage: 'newPassword must be at least 6 characters.' });
         }
 
-        const pool = getPool();
-        const result = await pool.request()
+        const result = await new sql.Request()
             .input('Id', sql.Int, id)
             .query('SELECT Id, PasswordHash FROM Users WHERE Id = @Id');
 
@@ -121,7 +115,7 @@ async function updatePassword(req, res) {
         if (!valid) return res.status(401).json({ status: 401, errorMessage: 'Current password is incorrect.' });
 
         const hashed = await bcrypt.hash(newPassword, 10);
-        await pool.request()
+        await new sql.Request()
             .input('Id', sql.Int, id)
             .input('Hash', sql.NVarChar(500), hashed)
             .query('UPDATE Users SET PasswordHash = @Hash WHERE Id = @Id');
@@ -140,7 +134,7 @@ async function deleteUser(req, res) {
         if (!await findUser(id)) {
             return res.status(404).json({ status: 404, errorMessage: 'User not found.' });
         }
-        await getPool().request().input('Id', sql.Int, id).query('DELETE FROM Users WHERE Id = @Id');
+        await new sql.Request().input('Id', sql.Int, id).query('DELETE FROM Users WHERE Id = @Id');
         return res.status(200).json({ status: 200, message: 'User deleted successfully.' });
     } catch (error) {
         console.error(error);

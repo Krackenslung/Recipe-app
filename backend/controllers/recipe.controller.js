@@ -10,22 +10,22 @@ const RecipeIngredient = require('../models/recipe.ingredient.model.js');
 const Cuisine = require('../models/cuisine.model.js');
 const Diet = require('../models/diet.model.js');
 const Ingredient = require('../models/ingredient.model.js');
-const { sql, getPool } = require('../config/database.js');
+const { sql } = require('../config/database.js');
 
 // Verify catalogs
 async function verifyCatalog(table, name) {
     const clean = String(name).trim().toLowerCase();
-    let r = await getPool().request()
+    let r = await new sql.Request()
         .input('name', sql.NVarChar, clean)
         .query(`SELECT Id FROM ${table} WHERE LOWER(Name) = @name`);
     if (r.recordset.length > 0) return r.recordset[0].Id;
     try {
-        r = await getPool().request()
+        r = await new sql.Request()
             .input('name', sql.NVarChar, name.trim())
             .query(`INSERT INTO ${table} (Name) OUTPUT INSERTED.Id VALUES (@name)`);
         return r.recordset[0].Id;
     } catch {
-        r = await getPool().request()
+        r = await new sql.Request()
             .input('name', sql.NVarChar, clean)
             .query(`SELECT Id FROM ${table} WHERE LOWER(Name) = @name`);
         return r.recordset[0].Id;

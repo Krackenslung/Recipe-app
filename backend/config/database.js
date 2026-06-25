@@ -15,12 +15,10 @@ const config = {
     }
 };
 
-let pool;
-
 // Create connection
 const connectDB = async () => {
     try {
-        pool = await sql.connect(config);
+        await sql.connect(config);
         console.log("Database connected successfully");
     } catch (error) {
         console.error("DB Connection failed", error.message);
@@ -28,6 +26,4 @@ const connectDB = async () => {
     }
 };
 
-const getPool = () => pool;
-
-module.exports = { sql, connectDB, getPool };
+module.exports = { sql, connectDB };

@@ -16,20 +16,18 @@ router.get('/', (req, res) => {
 });
 
 // Google login
-router.get('/google',passport.authenticate('google', { scope: ['profile', 'email'] }));
+router.get(
+    '/google',
+    passport.authenticate('google', { scope: ['profile', 'email'] })
+);
 
 // Google callback
-router.get('/google/callback',
-    (req, res, next) => {
-        passport.authenticate('google', (err, user) => {
-            if (err) return next(err);
-            if (!user) return res.redirect('http://localhost:5173/login?error=google');
-            req.user = user;
-            next();
-        })(req, res, next);
-    },
+router.get(
+    '/google/callback',
+    passport.authenticate('google', { failureRedirect: 'http://localhost:5173/login?error=google' }),
     (req, res) => {
         const token = createToken(req.user);
+
         res.cookie('token', token, {
             httpOnly: true,
             secure: false,
@@ -37,12 +35,14 @@ router.get('/google/callback',
             path: '/',
             maxAge: 1000 * 60 * 60 * 24
         });
+
         const userParam = encodeURIComponent(JSON.stringify({
             id: req.user.id,
             name: req.user.name,
             email: req.user.email,
             role: req.user.role
         }));
+
         res.redirect(`http://localhost:5173/auth/callback?user=${userParam}`);
     }
 );
